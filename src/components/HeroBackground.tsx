@@ -1,140 +1,128 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useEffect, type PointerEvent } from "react";
 
 export function HeroBackground() {
   const reduceMotion = useReducedMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const springX = useSpring(mx, { stiffness: 40, damping: 22, mass: 0.6 });
+  const springY = useSpring(my, { stiffness: 40, damping: 22, mass: 0.6 });
+  const parallaxX = useTransform(springX, [-0.5, 0.5], [-14, 14]);
+  const parallaxY = useTransform(springY, [-0.5, 0.5], [-10, 10]);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      mx.set(0);
+      my.set(0);
+    }
+  }, [reduceMotion, mx, my]);
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (reduceMotion) return;
+    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
+      return;
+    }
+    if (typeof window !== "undefined" && window.innerWidth < 1024) return;
+
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    mx.set((event.clientX - left) / width - 0.5);
+    my.set((event.clientY - top) / height - 0.5);
+  };
+
+  const onPointerLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 overflow-hidden lg:pointer-events-auto"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
       aria-hidden
     >
       <motion.div
-        className="absolute inset-0 origin-[50%_40%]"
-        initial={false}
-        animate={reduceMotion ? { scale: 1, y: 0 } : { scale: [1, 1.045], y: [0, -8] }}
-        transition={
+        className="absolute inset-[-4%] will-change-transform"
+        style={
           reduceMotion
             ? undefined
-            : { duration: 36, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }
+            : { x: parallaxX, y: parallaxY }
         }
       >
-        {/* Mansion — left */}
-        <div className="absolute inset-y-0 left-0 w-full md:w-[62%]">
+        <motion.div
+          className="absolute inset-0 origin-center will-change-transform"
+          initial={false}
+          animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.05] }}
+          transition={
+            reduceMotion
+              ? undefined
+              : {
+                  duration: 32,
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  ease: "easeInOut",
+                }
+          }
+        >
           <Image
-            src="/scene-mansion.png"
-            alt=""
+            src="/hero-background.jpg"
+            alt="Luxury mansion with pool beside a night golf green for The Breaker Invitational"
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 62vw"
-            className="object-cover object-[42%_35%] opacity-75 md:opacity-85"
+            sizes="100vw"
+            quality={85}
+            className="object-cover object-[50%_42%] sm:object-[50%_40%] lg:object-center"
           />
-          {!reduceMotion && <div className="mansion-glow" />}
-        </div>
-
-        {/* Golf — right */}
-        <div className="absolute inset-y-0 right-0 hidden w-[55%] md:block">
-          <Image
-            src="/scene-golf.png"
-            alt=""
-            fill
-            priority
-            sizes="55vw"
-            className="object-cover object-[70%_45%] opacity-80"
-          />
-          {!reduceMotion && <div className="green-sunlight" />}
-          <GolfOverlay reduceMotion={!!reduceMotion} />
-        </div>
-
-        {/* Mobile golf wash */}
-        <div className="absolute inset-y-0 right-0 w-[48%] md:hidden">
-          <Image
-            src="/scene-golf.png"
-            alt=""
-            fill
-            priority
-            sizes="48vw"
-            className="object-cover object-[75%_40%] opacity-50"
-          />
-        </div>
-
-        {/* Pool layer — foreground left */}
-        <div className="absolute bottom-0 left-0 h-[42%] w-full max-w-[720px] md:h-[38%] md:w-[48%]">
-          <Image
-            src="/scene-pool.png"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 48vw"
-            className="object-cover object-center opacity-70 mix-blend-screen md:opacity-80"
-          />
-          {!reduceMotion && <div className="pool-shimmer" />}
-        </div>
+        </motion.div>
       </motion.div>
 
+      {/* Soften embedded flyer text in the center while keeping scene edges */}
       <div className="hero-overlay absolute inset-0" />
+
+      {/* Tasteful pool shimmer overlay (left-bottom) */}
+      {!reduceMotion && (
+        <>
+          <div className="pool-shimmer absolute bottom-[8%] left-[2%] h-[28%] w-[42%] max-w-[520px] md:bottom-[10%] md:left-[4%] md:h-[26%] md:w-[36%]" />
+          <div className="pool-light absolute bottom-[12%] left-[8%] h-[18%] w-[28%] max-w-[360px] md:left-[10%]" />
+        </>
+      )}
+
+      {/* Separate golf ball overlay on the green (right) */}
+      <GolfBallOverlay reduceMotion={!!reduceMotion} />
     </div>
   );
 }
 
-function GolfOverlay({ reduceMotion }: { reduceMotion: boolean }) {
+function GolfBallOverlay({ reduceMotion }: { reduceMotion: boolean }) {
   return (
-    <div className="absolute inset-0">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_62%,rgba(255,255,255,0.10),transparent_42%)]" />
+    <div className="pointer-events-none absolute inset-0 hidden md:block">
+      {/* Soft local spotlight near the cup area — does not warp the photo */}
+      <div className="absolute right-[18%] bottom-[22%] h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.12),transparent_70%)] blur-[2px]" />
 
-      {/* CB flag */}
-      <motion.div
-        className="absolute top-[34%] right-[22%] origin-bottom"
-        style={{ transformOrigin: "8px 56px" }}
-        animate={reduceMotion ? undefined : { rotate: [-3, 3.5, -2.5, 3, -3] }}
-        transition={
-          reduceMotion
-            ? undefined
-            : { duration: 5.5, repeat: Infinity, ease: "easeInOut" }
-        }
-      >
-        <svg width="36" height="72" viewBox="0 0 36 72" fill="none">
-          <path d="M8 6v58" stroke="#E8ECF2" strokeWidth="1.6" />
-          <path
-            d="M8 8c8 1.5 16 1 22 0-1.5 5-1.5 10 0 14-6-1-14-1.5-22 0V8Z"
-            fill="#F5F7FA"
-          />
-          <text
-            x="16"
-            y="20"
-            textAnchor="middle"
-            fill="#0B0C10"
-            fontSize="7"
-            fontFamily="Arial Black, Arial, sans-serif"
-            fontWeight="700"
-          >
-            CB
-          </text>
-          <circle cx="8" cy="64" r="2.5" fill="#C8CDD4" opacity="0.85" />
-        </svg>
-      </motion.div>
-
-      {/* Cup */}
-      <div className="absolute right-[24%] bottom-[26%] h-3.5 w-3.5 rounded-full bg-[#0a0c10]/85 shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)]" />
-
-      {/* Ball rolls every ~15s */}
       {!reduceMotion && (
         <motion.div
-          className="absolute right-[34%] bottom-[27%] h-3 w-3 rounded-full bg-[#F4F6F8] shadow-[0_0_12px_rgba(255,255,255,0.35)]"
+          className="absolute right-[28%] bottom-[24%] h-2.5 w-2.5 rounded-full bg-[#F3F5F8] shadow-[0_0_10px_rgba(255,255,255,0.4)]"
           animate={{
-            x: [0, 48, 56, 56],
-            y: [0, -4, 2, 6],
+            x: [0, 38, 46, 46],
+            y: [0, -3, 2, 5],
             opacity: [0, 1, 1, 0],
-            scale: [0.9, 1, 1, 0.75],
+            scale: [0.9, 1, 1, 0.72],
           }}
           transition={{
-            duration: 4.8,
+            duration: 4.5,
             repeat: Infinity,
-            repeatDelay: 10.2,
+            repeatDelay: 9.5,
             ease: "easeInOut",
-            times: [0, 0.62, 0.82, 1],
+            times: [0, 0.58, 0.8, 1],
           }}
         />
       )}

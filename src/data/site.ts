@@ -2,7 +2,8 @@ export const siteConfig = {
   name: "The Breaker Invitational",
   presenter: "CB Authentics",
   title: "The Breaker Invitational | Presented by CB Authentics",
-  description: "The premier live memorabilia breaking competition.",
+  description:
+    "The premier live memorabilia breaking competition, presented by CB Authentics.",
   url: "https://breakerinvitational.com",
   handle: "@cbauthentics",
   domain: "breakerinvitational.com",
@@ -17,7 +18,7 @@ export const features = [
   {
     id: "golf",
     title: "Golf + More",
-    description: "Hit the course and compete in epic challenges.",
+    description: "Hit the course and compete in unforgettable challenges.",
   },
   {
     id: "content",
@@ -32,23 +33,23 @@ export const features = [
   {
     id: "expenses",
     title: "All Expenses Covered",
-    description: "Lodging, golf, meals & more.",
+    description: "Lodging, golf, meals and more.",
   },
 ] as const;
 
 /**
  * Social destinations — replace `href` values when final URLs are ready.
- * `href: null` renders a non-linking placeholder.
+ * Placeholder "#" until real destinations are supplied. Do not invent URLs.
  */
 export const socialLinks = [
-  { id: "tiktok", label: "TikTok", href: null },
-  { id: "facebook", label: "Facebook", href: null },
-  { id: "instagram", label: "Instagram", href: null },
-  { id: "youtube", label: "YouTube", href: null },
-  { id: "twitch", label: "Twitch", href: null },
-  { id: "discord", label: "Discord", href: null },
-  { id: "whatnot", label: "Whatnot", href: null },
-  { id: "ebay", label: "eBay", href: null },
+  { id: "tiktok", label: "TikTok", href: "#" },
+  { id: "facebook", label: "Facebook", href: "#" },
+  { id: "instagram", label: "Instagram", href: "#" },
+  { id: "youtube", label: "YouTube", href: "#" },
+  { id: "twitch", label: "Twitch", href: "#" },
+  { id: "discord", label: "Discord", href: "#" },
+  { id: "whatnot", label: "Whatnot", href: "#" },
+  { id: "ebay", label: "eBay", href: "#" },
 ] as const;
 
 export type SocialId = (typeof socialLinks)[number]["id"];

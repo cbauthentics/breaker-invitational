@@ -12,7 +12,7 @@ export function LandingPage() {
       <HeroBackground />
 
       <div className="relative z-10 flex min-h-[100dvh] flex-col lg:h-[100dvh]">
-        <header className="flex flex-[1.15] items-center justify-center pt-10 pb-4 sm:pt-12 lg:pt-8 lg:pb-2">
+        <header className="flex flex-[1.2] items-center justify-center pt-10 pb-3 sm:pt-12 lg:pt-8 lg:pb-1">
           <HeroTitle />
         </header>
 

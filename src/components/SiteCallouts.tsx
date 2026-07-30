@@ -10,44 +10,44 @@ export function SiteCallouts() {
   return (
     <section
       aria-label="Event announcements"
-      className="relative z-10 mx-auto grid w-full max-w-5xl grid-cols-1 gap-5 px-6 pb-10 sm:grid-cols-2 lg:gap-6 lg:pb-7"
+      className="relative z-10 mx-auto grid w-full max-w-5xl grid-cols-1 gap-5 px-6 pb-9 sm:grid-cols-2 lg:gap-6 lg:pb-6"
     >
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.45 }}
+        viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.55, ease }}
-        className={`callout-box group rounded-[2px] border border-cb-blue/40 bg-[#050608]/55 px-7 py-7 text-center backdrop-blur-[3px] transition-transform duration-300 hover:-translate-y-0.5 sm:px-8 sm:py-8 ${
+        className={`callout-box rounded-[2px] border border-cb-blue/35 bg-[#050608]/6 px-7 py-7 text-center backdrop-blur-[2px] sm:px-8 sm:py-8 ${
           reduceMotion ? "" : "callout-glow"
         }`}
       >
-        <p className="font-display text-[clamp(1.5rem,3vw,2rem)] tracking-[0.1em] text-white uppercase">
+        <p className="font-display text-[clamp(1.45rem,2.8vw,1.95rem)] tracking-[0.1em] text-white uppercase">
           Launching Soon
         </p>
-        <p className="mt-3 text-[0.78rem] font-semibold tracking-[0.2em] text-cb-blue uppercase">
+        <p className="mt-3 text-[0.76rem] font-semibold tracking-[0.2em] text-cb-blue uppercase">
           Invitations are limited.
         </p>
-        <p className="mt-2 text-[0.78rem] tracking-[0.12em] text-white/85 uppercase">
+        <p className="mt-2 text-[0.76rem] tracking-[0.12em] text-white/88 uppercase">
           Think you have what it takes?
         </p>
       </motion.div>
 
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.45 }}
-        transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.1, ease }}
-        className={`callout-box group rounded-[2px] border border-cb-blue/40 bg-[#050608]/55 px-7 py-7 text-center backdrop-blur-[3px] transition-transform duration-300 hover:-translate-y-0.5 sm:px-8 sm:py-8 ${
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.08, ease }}
+        className={`callout-box rounded-[2px] border border-cb-blue/35 bg-[#050608]/6 px-7 py-7 text-center backdrop-blur-[2px] sm:px-8 sm:py-8 ${
           reduceMotion ? "" : "callout-glow"
         }`}
       >
-        <p className="text-[0.78rem] tracking-[0.18em] text-white/85 uppercase">
+        <p className="text-[0.76rem] tracking-[0.18em] text-white/88 uppercase">
           Interested in
         </p>
-        <p className="mt-2 font-display text-[clamp(1.2rem,2.5vw,1.7rem)] tracking-[0.08em] text-cb-blue uppercase">
+        <p className="mt-2 font-display text-[clamp(1.15rem,2.4vw,1.65rem)] tracking-[0.08em] text-cb-blue uppercase">
           Sponsoring the Event?
         </p>
-        <p className="mt-3 text-[0.78rem] tracking-[0.18em] text-white uppercase">
+        <p className="mt-3 text-[0.76rem] tracking-[0.18em] text-white uppercase">
           Apply Below
         </p>
       </motion.div>

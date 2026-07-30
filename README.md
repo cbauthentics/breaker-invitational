@@ -1,6 +1,6 @@
 # The Breaker Invitational
 
-Premium landing page for **The Breaker Invitational**, presented by CB Authentics.
+Premium animated landing page for **The Breaker Invitational**, presented by CB Authentics.
 
 ## Stack
 
@@ -27,6 +27,6 @@ npm start
 
 ## Notes
 
-- The homepage is a layered HTML/CSS/React composition — creative-direction mockups are not displayed as the page.
-- Social destinations live in `src/data/site.ts` as placeholders (`href: null`) until final URLs are provided.
+- Hero uses a single cinematic background image with HTML branding layered on top.
+- Social destinations live in `src/data/site.ts` (`href: "#"` placeholders until real URLs are supplied).
 - Animations respect `prefers-reduced-motion`.
