@@ -24,6 +24,16 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 html,
 body {
   margin: 0;
@@ -46,101 +56,16 @@ body {
 
 .hero-overlay {
   background:
-    radial-gradient(
-      ellipse 52% 42% at 50% 34%,
-      rgba(5, 6, 8, 0.78) 0%,
-      rgba(5, 6, 8, 0.48) 45%,
-      rgba(5, 6, 8, 0.18) 72%,
-      transparent 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(5, 6, 8, 0.18) 0%,
-      rgba(5, 6, 8, 0.5) 36%,
-      rgba(5, 6, 8, 0.5) 64%,
-      rgba(5, 6, 8, 0.18) 100%
-    ),
     linear-gradient(
       180deg,
-      rgba(5, 6, 8, 0.4) 0%,
-      rgba(5, 6, 8, 0.1) 24%,
-      rgba(5, 6, 8, 0.28) 60%,
-      rgba(5, 6, 8, 0.94) 100%
+      rgba(5, 6, 8, 0.45) 0%,
+      rgba(5, 6, 8, 0.28) 35%,
+      rgba(5, 6, 8, 0.55) 70%,
+      rgba(5, 6, 8, 0.88) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 55% at 50% 40%,
+      rgba(5, 6, 8, 0.2) 0%,
+      rgba(5, 6, 8, 0.55) 100%
     );
-}
-
-.logo-glow {
-  filter: drop-shadow(0 0 10px rgba(30, 107, 255, 0.18));
-}
-
-.pool-shimmer {
-  overflow: hidden;
-  border-radius: 45% 55% 50% 50%;
-  mix-blend-mode: soft-light;
-  opacity: 0.28;
-  mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
-  -webkit-mask-image: radial-gradient(
-    ellipse at center,
-    black 15%,
-    transparent 72%
-  );
-  pointer-events: none;
-}
-
-.pool-shimmer::before {
-  content: "";
-  position: absolute;
-  inset: -40% -30%;
-  background: repeating-linear-gradient(
-    118deg,
-    transparent 0 18px,
-    rgba(160, 200, 255, 0.08) 18px 20px,
-    transparent 20px 40px
-  );
-  animation: pool-ripple 16s linear infinite;
-}
-
-.callout-glow {
-  box-shadow:
-    0 0 0 1px rgba(30, 107, 255, 0.14),
-    0 0 12px rgba(30, 107, 255, 0.05);
-  animation: border-glow 7s ease-in-out infinite;
-}
-
-@keyframes pool-ripple {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(5%, 3%, 0);
-  }
-}
-
-@keyframes border-glow {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 1px rgba(30, 107, 255, 0.14),
-      0 0 10px rgba(30, 107, 255, 0.04);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px rgba(30, 107, 255, 0.32),
-      0 0 14px rgba(30, 107, 255, 0.1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pool-shimmer::before,
-  .callout-glow {
-    animation: none !important;
-  }
-}
-
-@media (min-width: 1024px) {
-  html,
-  body {
-    height: 100%;
-    overflow: hidden;
-  }
 }

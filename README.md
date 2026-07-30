@@ -1,6 +1,6 @@
 # The Breaker Invitational
 
-Premium animated landing page for **The Breaker Invitational**, presented by CB Authentics.
+Premium landing page for **The Breaker Invitational**, presented by CB Authentics.
 
 ## Stack
 
@@ -25,8 +25,14 @@ npm run build
 npm start
 ```
 
+## Assets
+
+- `public/hero-background-placeholder.jpg` — **text-free** temporary hero background (mansion, pool, golf only). Replace with a final clean plate when available.
+- `public/logo-cb-authentics.png` — supplied CB Authentics logo
+- Social URLs live in `src/data/site.ts` as `#` placeholders until finals are provided
+
 ## Notes
 
-- Hero uses a single cinematic background image with HTML branding layered on top.
-- Social destinations live in `src/data/site.ts` (`href: "#"` placeholders until real URLs are supplied).
+- The homepage scrolls through hero → features → CTAs → footer.
 - Animations respect `prefers-reduced-motion`.
+- Do not use flyer artwork that embeds titles, icons, or footer copy as the hero background.

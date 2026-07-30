@@ -5,21 +5,20 @@ import { SocialIcon } from "@/components/icons";
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 border-t border-white/10 px-5 py-4 sm:px-6 lg:py-3.5">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3.5 lg:flex-row lg:justify-between lg:gap-5">
-        <p className="font-display text-[0.9rem] tracking-[0.18em] text-white sm:text-[0.95rem]">
-          BREAK. COMPETE. WIN.{" "}
-          <span className="text-cb-blue">GROW.</span>
+    <footer className="relative z-10 border-t border-white/10 bg-[#050608] px-6 py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
+        <p className="font-display text-[1rem] tracking-[0.2em] text-white">
+          BREAK. COMPETE. WIN. <span className="text-cb-blue">GROW.</span>
         </p>
 
-        <ul className="flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
+        <ul className="flex flex-wrap items-center justify-center gap-4">
           {socialLinks.map((social) => {
             const isPlaceholder = social.href === "#";
             const icon = (
               <SocialIcon
                 id={social.id}
                 title={social.label}
-                className={`h-[1.05rem] w-[1.05rem] ${
+                className={`h-5 w-5 ${
                   social.id === "ebay" || social.id === "whatnot"
                     ? "text-[#F5AF02]"
                     : "text-white"
@@ -51,7 +50,7 @@ export function SiteFooter() {
           })}
         </ul>
 
-        <p className="flex flex-wrap items-center justify-center gap-x-3 text-[0.7rem] tracking-[0.14em] sm:text-[0.74rem]">
+        <p className="flex flex-wrap items-center justify-center gap-x-3 text-[0.74rem] tracking-[0.16em]">
           <span className="text-white/90">{siteConfig.handle}</span>
           <span className="hidden h-3 w-px bg-white/25 sm:block" aria-hidden />
           <span className="text-cb-blue">{siteConfig.domain}</span>
