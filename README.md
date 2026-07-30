@@ -1,12 +1,13 @@
 # The Breaker Invitational
 
-Official landing page for **The Breaker Invitational**, presented by CB Authentics.
+Premium landing page for **The Breaker Invitational**, presented by CB Authentics.
 
 ## Stack
 
 - Next.js 15 (App Router)
-- Tailwind CSS
 - TypeScript
+- Tailwind CSS
+- Framer Motion
 
 ## Getting Started
 
@@ -26,4 +27,6 @@ npm start
 
 ## Notes
 
-The homepage displays a single full-width landing image (`public/landing-page.png`) on a black (`#050608`) background with SEO, Open Graph, and Twitter metadata configured.
+- The homepage is a layered HTML/CSS/React composition — creative-direction mockups are not displayed as the page.
+- Social destinations live in `src/data/site.ts` as placeholders (`href: null`) until final URLs are provided.
+- Animations respect `prefers-reduced-motion`.
