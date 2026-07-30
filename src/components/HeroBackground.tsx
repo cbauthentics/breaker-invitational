@@ -4,9 +4,9 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Text-free cinematic hero background.
- * Source file: /hero-background-placeholder.jpg
- * Contains only mansion, pool, golf landscape — no embedded branding or copy.
+ * Production hero background.
+ * Active asset: /images/breaker-invitational-hero.webp
+ * Master: /images/breaker-invitational-hero-master.png (3840×2160)
  */
 export function HeroBackground() {
   const reduceMotion = useReducedMotion();
@@ -14,14 +14,14 @@ export function HeroBackground() {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden>
       <motion.div
-        className="absolute inset-0 origin-center will-change-transform"
+        className="absolute inset-0 origin-[50%_45%] will-change-transform"
         initial={false}
-        animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.04] }}
+        animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.03] }}
         transition={
           reduceMotion
             ? undefined
             : {
-                duration: 26,
+                duration: 28,
                 repeat: Infinity,
                 repeatType: "reverse",
                 ease: "easeInOut",
@@ -29,13 +29,13 @@ export function HeroBackground() {
         }
       >
         <Image
-          src="/hero-background-placeholder.jpg"
+          src="/images/breaker-invitational-hero.webp"
           alt=""
           fill
           priority
           sizes="100vw"
           quality={90}
-          className="object-cover object-[46%_40%] sm:object-[48%_42%] lg:object-center"
+          className="object-cover object-[48%_52%] sm:object-[50%_46%] lg:object-[50%_42%]"
         />
       </motion.div>
 

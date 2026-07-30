@@ -27,8 +27,9 @@ npm start
 
 ## Assets
 
-- `public/hero-background-placeholder.jpg` — **text-free** temporary hero background (mansion, pool, golf only). Replace with a final clean plate when available.
-- `public/logo-cb-authentics.png` — supplied CB Authentics logo
+- `public/images/breaker-invitational-hero-master.png` — 3840×2160 master plate
+- `public/images/breaker-invitational-hero.webp` — production hero (active)
+- `public/logo-cb-authentics.png` — CB Authentics logo
 - Social URLs live in `src/data/site.ts` as `#` placeholders until finals are provided
 
 ## Notes
