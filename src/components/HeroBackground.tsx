@@ -14,10 +14,10 @@ export function HeroBackground() {
   const reduceMotion = useReducedMotion();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const springX = useSpring(mx, { stiffness: 40, damping: 22, mass: 0.6 });
-  const springY = useSpring(my, { stiffness: 40, damping: 22, mass: 0.6 });
-  const parallaxX = useTransform(springX, [-0.5, 0.5], [-14, 14]);
-  const parallaxY = useTransform(springY, [-0.5, 0.5], [-10, 10]);
+  const springX = useSpring(mx, { stiffness: 28, damping: 26, mass: 0.8 });
+  const springY = useSpring(my, { stiffness: 28, damping: 26, mass: 0.8 });
+  const parallaxX = useTransform(springX, [-0.5, 0.5], [-8, 8]);
+  const parallaxY = useTransform(springY, [-0.5, 0.5], [-5, 5]);
 
   useEffect(() => {
     if (reduceMotion) {
@@ -28,12 +28,16 @@ export function HeroBackground() {
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (reduceMotion) return;
-    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches
+    ) {
       return;
     }
     if (typeof window !== "undefined" && window.innerWidth < 1024) return;
 
-    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect();
     mx.set((event.clientX - left) / width - 0.5);
     my.set((event.clientY - top) / height - 0.5);
   };
@@ -51,22 +55,18 @@ export function HeroBackground() {
       aria-hidden
     >
       <motion.div
-        className="absolute inset-[-4%] will-change-transform"
-        style={
-          reduceMotion
-            ? undefined
-            : { x: parallaxX, y: parallaxY }
-        }
+        className="absolute inset-[-2%] will-change-transform"
+        style={reduceMotion ? undefined : { x: parallaxX, y: parallaxY }}
       >
         <motion.div
           className="absolute inset-0 origin-center will-change-transform"
           initial={false}
-          animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.05] }}
+          animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.025] }}
           transition={
             reduceMotion
               ? undefined
               : {
-                  duration: 32,
+                  duration: 40,
                   repeat: Infinity,
                   repeatType: "reverse",
                   ease: "easeInOut",
@@ -79,53 +79,43 @@ export function HeroBackground() {
             fill
             priority
             sizes="100vw"
-            quality={85}
-            className="object-cover object-[50%_42%] sm:object-[50%_40%] lg:object-center"
+            quality={95}
+            className="object-cover object-[46%_38%] sm:object-[48%_40%] lg:object-[50%_42%]"
           />
         </motion.div>
       </motion.div>
 
-      {/* Soften embedded flyer text in the center while keeping scene edges */}
       <div className="hero-overlay absolute inset-0" />
 
-      {/* Tasteful pool shimmer overlay (left-bottom) */}
       {!reduceMotion && (
-        <>
-          <div className="pool-shimmer absolute bottom-[8%] left-[2%] h-[28%] w-[42%] max-w-[520px] md:bottom-[10%] md:left-[4%] md:h-[26%] md:w-[36%]" />
-          <div className="pool-light absolute bottom-[12%] left-[8%] h-[18%] w-[28%] max-w-[360px] md:left-[10%]" />
-        </>
+        <div className="pool-shimmer absolute bottom-[11%] left-[6%] h-[16%] w-[26%] max-w-[280px] sm:left-[8%] sm:w-[22%] md:bottom-[13%] md:left-[9%] md:h-[15%] md:w-[20%]" />
       )}
 
-      {/* Separate golf ball overlay on the green (right) */}
       <GolfBallOverlay reduceMotion={!!reduceMotion} />
     </div>
   );
 }
 
 function GolfBallOverlay({ reduceMotion }: { reduceMotion: boolean }) {
+  if (reduceMotion) return null;
+
   return (
     <div className="pointer-events-none absolute inset-0 hidden md:block">
-      {/* Soft local spotlight near the cup area — does not warp the photo */}
-      <div className="absolute right-[18%] bottom-[22%] h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.12),transparent_70%)] blur-[2px]" />
-
-      {!reduceMotion && (
-        <motion.div
-          className="absolute right-[28%] bottom-[24%] h-2.5 w-2.5 rounded-full bg-[#F3F5F8] shadow-[0_0_10px_rgba(255,255,255,0.4)]"
-          animate={{
-            x: [0, 38, 46, 46],
-            y: [0, -3, 2, 5],
-            opacity: [0, 1, 1, 0],
-            scale: [0.9, 1, 1, 0.72],
-          }}
-          transition={{
-            duration: 4.5,
-            repeat: Infinity,
-            repeatDelay: 9.5,
-            ease: "easeInOut",
-            times: [0, 0.58, 0.8, 1],
-          }}
-        />
-      )}
+      <motion.div
+        className="absolute right-[27%] bottom-[24.5%] h-2 w-2 rounded-full bg-[#F2F4F7] shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
+        animate={{
+          x: [0, 34, 42, 42],
+          y: [0, -2, 1, 2],
+          opacity: [0, 1, 1, 0],
+        }}
+        transition={{
+          duration: 5.5,
+          repeat: Infinity,
+          repeatDelay: 8.5,
+          ease: [0.25, 0.1, 0.25, 1],
+          times: [0, 0.62, 0.82, 1],
+        }}
+      />
     </div>
   );
 }

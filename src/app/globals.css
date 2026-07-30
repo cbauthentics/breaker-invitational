@@ -47,55 +47,42 @@ body {
 .hero-overlay {
   background:
     radial-gradient(
-      ellipse 58% 48% at 50% 36%,
-      rgba(5, 6, 8, 0.72) 0%,
-      rgba(5, 6, 8, 0.45) 42%,
-      rgba(5, 6, 8, 0.2) 70%,
+      ellipse 52% 42% at 50% 34%,
+      rgba(5, 6, 8, 0.78) 0%,
+      rgba(5, 6, 8, 0.48) 45%,
+      rgba(5, 6, 8, 0.18) 72%,
       transparent 100%
     ),
     linear-gradient(
       90deg,
-      rgba(5, 6, 8, 0.25) 0%,
-      rgba(5, 6, 8, 0.55) 38%,
-      rgba(5, 6, 8, 0.55) 62%,
-      rgba(5, 6, 8, 0.25) 100%
+      rgba(5, 6, 8, 0.18) 0%,
+      rgba(5, 6, 8, 0.5) 36%,
+      rgba(5, 6, 8, 0.5) 64%,
+      rgba(5, 6, 8, 0.18) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(5, 6, 8, 0.45) 0%,
-      rgba(5, 6, 8, 0.12) 26%,
-      rgba(5, 6, 8, 0.35) 62%,
-      rgba(5, 6, 8, 0.92) 100%
+      rgba(5, 6, 8, 0.4) 0%,
+      rgba(5, 6, 8, 0.1) 24%,
+      rgba(5, 6, 8, 0.28) 60%,
+      rgba(5, 6, 8, 0.94) 100%
     );
 }
 
 .logo-glow {
-  filter: drop-shadow(0 0 16px rgba(30, 107, 255, 0.32));
-}
-
-.breaker-sheen {
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #ffffff 48%,
-    #c6cbd4 54%,
-    #e9ecf1 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(30, 107, 255, 0.18));
 }
 
 .pool-shimmer {
   overflow: hidden;
-  border-radius: 40% 50% 45% 55%;
-  mix-blend-mode: screen;
-  opacity: 0.55;
-  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  border-radius: 45% 55% 50% 50%;
+  mix-blend-mode: soft-light;
+  opacity: 0.28;
+  mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
   -webkit-mask-image: radial-gradient(
     ellipse at center,
-    black 20%,
-    transparent 75%
+    black 15%,
+    transparent 72%
   );
   pointer-events: none;
 }
@@ -103,34 +90,21 @@ body {
 .pool-shimmer::before {
   content: "";
   position: absolute;
-  inset: -60% -40%;
+  inset: -40% -30%;
   background: repeating-linear-gradient(
     118deg,
-    transparent 0 14px,
-    rgba(110, 180, 255, 0.16) 14px 18px,
-    transparent 18px 34px
+    transparent 0 18px,
+    rgba(160, 200, 255, 0.08) 18px 20px,
+    transparent 20px 40px
   );
-  animation: pool-ripple 11s linear infinite;
-}
-
-.pool-light {
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(80, 160, 255, 0.22) 0%,
-    transparent 70%
-  );
-  filter: blur(10px);
-  mix-blend-mode: screen;
-  animation: pool-light-drift 9s ease-in-out infinite;
+  animation: pool-ripple 16s linear infinite;
 }
 
 .callout-glow {
   box-shadow:
-    0 0 0 1px rgba(30, 107, 255, 0.18),
-    0 0 18px rgba(30, 107, 255, 0.08);
-  animation: border-glow 5.5s ease-in-out infinite;
+    0 0 0 1px rgba(30, 107, 255, 0.14),
+    0 0 12px rgba(30, 107, 255, 0.05);
+  animation: border-glow 7s ease-in-out infinite;
 }
 
 @keyframes pool-ripple {
@@ -138,19 +112,7 @@ body {
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(8%, 5%, 0);
-  }
-}
-
-@keyframes pool-light-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translate3d(12%, -8%, 0);
-    opacity: 0.7;
+    transform: translate3d(5%, 3%, 0);
   }
 }
 
@@ -158,19 +120,18 @@ body {
   0%,
   100% {
     box-shadow:
-      0 0 0 1px rgba(30, 107, 255, 0.18),
-      0 0 16px rgba(30, 107, 255, 0.08);
+      0 0 0 1px rgba(30, 107, 255, 0.14),
+      0 0 10px rgba(30, 107, 255, 0.04);
   }
   50% {
     box-shadow:
-      0 0 0 1px rgba(30, 107, 255, 0.48),
-      0 0 22px rgba(30, 107, 255, 0.18);
+      0 0 0 1px rgba(30, 107, 255, 0.32),
+      0 0 14px rgba(30, 107, 255, 0.1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pool-shimmer::before,
-  .pool-light,
   .callout-glow {
     animation: none !important;
   }

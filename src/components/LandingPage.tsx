@@ -8,17 +8,19 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export function LandingPage() {
   return (
-    <div className="relative min-h-[100dvh] overflow-x-hidden bg-cb-black text-white lg:h-[100dvh] lg:overflow-hidden">
+    <div className="relative min-h-[100dvh] overflow-x-hidden bg-cb-black text-white lg:h-[100dvh] lg:max-h-[100dvh] lg:overflow-hidden">
       <HeroBackground />
 
-      <div className="relative z-10 flex min-h-[100dvh] flex-col lg:h-[100dvh]">
-        <header className="flex flex-[1.2] items-center justify-center pt-10 pb-3 sm:pt-12 lg:pt-8 lg:pb-1">
+      <div className="relative z-10 flex min-h-[100dvh] flex-col lg:h-full lg:min-h-0">
+        <header className="flex shrink-0 items-center justify-center px-0 pt-8 pb-2 sm:pt-10 lg:flex-1 lg:pt-6 lg:pb-0">
           <HeroTitle />
         </header>
 
-        <Features />
-        <SiteCallouts />
-        <SiteFooter />
+        <div className="mt-auto flex shrink-0 flex-col">
+          <Features />
+          <SiteCallouts />
+          <SiteFooter />
+        </div>
       </div>
     </div>
   );
